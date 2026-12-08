@@ -28,3 +28,9 @@ terminal/ssh/*
 # novnc firefox
 novnc/data
 
+# siyuan
+siyuan/data
+
+# Authelia secrets and runtime state
+authelia/data
+authelia/users_database.yml

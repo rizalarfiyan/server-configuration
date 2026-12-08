@@ -4,7 +4,6 @@ services:
     image: ttyd-alpine:local
     container_name: terminal
     restart: unless-stopped
-
     command:
       - --port
       - "7681"
@@ -16,33 +15,21 @@ services:
       - -F
       - /root/.ssh/config
       - docker-host
-
     extra_hosts:
       - "host.docker.internal:host-gateway"
-
     volumes:
       - ./ssh:/root/.ssh:ro
-
     networks:
       - proxy
-
     labels:
       traefik.enable: "true"
       traefik.docker.network: proxy
-
-      # Router
       traefik.http.routers.terminal.rule: "Host(`terminal.${DOMAIN}`)"
       traefik.http.routers.terminal.entrypoints: websecure
       traefik.http.routers.terminal.tls: "true"
       traefik.http.routers.terminal.tls.certresolver: cloudflare
       traefik.http.routers.terminal.service: terminal
-
-      # Auth
-      traefik.http.routers.terminal.middlewares: terminal-auth
-      traefik.http.middlewares.terminal-auth.basicauth.users: "admin:$$2a$$12$$t2Px6YkvGln.pSI1KIpc0OilGmOQCSLm.VJWZgBmh8k5MgVfMuVfG"
-      traefik.http.middlewares.terminal-auth.basicauth.removeheader: "true"
-
-      # Service
+      traefik.http.routers.terminal.middlewares: authelia@docker
       traefik.http.services.terminal.loadbalancer.server.port: "7681"
       traefik.http.services.terminal.loadbalancer.server.scheme: http
       traefik.http.services.terminal.loadbalancer.passhostheader: "true"
