@@ -8,7 +8,7 @@ theme: auto
 
 identity_validation:
   reset_password:
-    jwt_secret: '{{ env "AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET" }}'
+    jwt_secret: '{{ env "AUTHELIA_JWT_SECRET" }}'
 
 authentication_backend:
   file:
@@ -19,15 +19,15 @@ authentication_backend:
 access_control:
   default_policy: deny
   rules:
-    - domain: '*.${DOMAIN}'
+    - domain: '*.{{ env "DOMAIN" }}'
       policy: one_factor
 
 session:
   secret: '{{ env "AUTHELIA_SESSION_SECRET" }}'
   cookies:
-    - domain: ${DOMAIN}
-      authelia_url: https://auth.${DOMAIN}
-      default_redirection_url: https://notes.${DOMAIN}
+    - domain: '{{ env "DOMAIN" }}'
+      authelia_url: 'https://auth.{{ env "DOMAIN" }}'
+      default_redirection_url: 'https://notes.{{ env "DOMAIN" }}'
 
 storage:
   encryption_key: '{{ env "AUTHELIA_STORAGE_ENCRYPTION_KEY" }}'
@@ -36,4 +36,4 @@ storage:
 
 notifier:
   filesystem:
-    filename: /data/notifications.txt
+    filename: /tmp/notifications.txt
