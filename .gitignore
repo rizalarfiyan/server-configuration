@@ -24,3 +24,7 @@ traefik/letsencrypt
 # Terminal
 terminal/ssh/*
 !terminal/ssh/config
+
+# novnc firefox
+novnc/data
+
