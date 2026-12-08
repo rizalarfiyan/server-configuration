@@ -1,0 +1,18 @@
+Host docker-host
+    HostName host.docker.internal
+    User ubuntu
+    Port 22
+
+    IdentityFile /root/.ssh/id_rsa
+    IdentitiesOnly yes
+
+    HostKeyAlias docker-host
+    UserKnownHostsFile /root/.ssh/known_hosts
+    StrictHostKeyChecking yes
+
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+    RequestTTY force
+    ForwardAgent no
+

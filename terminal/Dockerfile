@@ -1,0 +1,7 @@
+FROM tsl0922/ttyd:alpine
+
+USER root
+
+RUN apk add --no-cache openssh-client
+
+ENTRYPOINT ["/sbin/tini", "--", "ttyd"]
