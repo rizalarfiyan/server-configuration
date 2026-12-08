@@ -3,6 +3,7 @@ services:
     image: jlesage/firefox:latest
     container_name: firefox-novnc
     restart: unless-stopped
+    stop_grace_period: 30s
     shm_size: 2gb
     mem_limit: 2g
     cpus: 2
@@ -18,15 +19,24 @@ services:
     labels:
       traefik.enable: "true"
       traefik.docker.network: proxy
+      traefik.docker.allownonrunning: "true"
       traefik.http.routers.novnc.rule: "Host(`novnc.${DOMAIN}`)"
       traefik.http.routers.novnc.entrypoints: websecure
       traefik.http.routers.novnc.tls: "true"
       traefik.http.routers.novnc.tls.certresolver: cloudflare
       traefik.http.routers.novnc.service: novnc
-      traefik.http.routers.novnc.middlewares: authelia@docker
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.sablierUrl: http://sablier:10000
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.group: novnc
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.sessionDuration: 2m
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.keepAliveInterval: 30s
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.dynamic.displayName: "noVNC Firefox"
+      traefik.http.middlewares.novnc-sablier.plugin.sablier.dynamic.theme: ghost
+      traefik.http.routers.novnc.middlewares: authelia@docker,novnc-sablier
       traefik.http.services.novnc.loadbalancer.server.port: "5800"
       traefik.http.services.novnc.loadbalancer.server.scheme: http
       traefik.http.services.novnc.loadbalancer.passhostheader: "true"
+      sablier.enable: "true"
+      sablier.group: novnc
 networks:
   proxy:
     external: true
