@@ -14,6 +14,8 @@ services:
       - --index
       - /usr/share/ttyd/index.html
       - --client-option
+      - enableTrzsz=true
+      - --client-option
       - 'fontFamily=Consolas, "Liberation Mono", Menlo, Courier, "Symbols Nerd Font Mono", monospace'
       - ssh
       - -F
