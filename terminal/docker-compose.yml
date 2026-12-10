@@ -11,6 +11,10 @@ services:
       - --check-origin
       - --ping-interval
       - "30"
+      - --index
+      - /usr/share/ttyd/index.html
+      - --client-option
+      - 'fontFamily=Consolas, "Liberation Mono", Menlo, Courier, "Symbols Nerd Font Mono", monospace'
       - ssh
       - -F
       - /root/.ssh/config
